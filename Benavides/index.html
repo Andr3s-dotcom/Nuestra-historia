@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia | NETFLIX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. PANTALLA DE PERFIL (¿Quién está viendo?) -->
+  <div id="profile-screen" class="profile-screen">
+    <div class="logo-top">NETFLIX</div>
+    <h1>¿Quién está viendo nuestra historia?</h1>
+    <div class="profiles">
+      <div class="profile-card" onclick="enterSite()">
+        <!-- Cambia foto1.jpeg por la foto de perfil de tu esposa -->
+        <img src="foto1.jpeg" alt="Perfil Esposa">
+        <span>Mi Esposa ❤️</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CONTENIDO PRINCIPAL -->
+  <div id="main-content" class="hidden">
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="logo">NETFLIX</span>
+        <span class="nav-link active">Inicio</span>
+        <span class="nav-link" onclick="openLetter()">Carta de Amor</span>
+      </div>
+      <div class="nav-right">
+        <button id="music-btn" class="music-pill" onclick="toggleMusic()">
+          🎵 Reproducir Canción
+        </button>
+      </div>
+    </nav>
+
+    <!-- Banner Hero (Foto de portada) -->
+    <header class="hero" style="background-image: linear-gradient(to top, #141414 10%, transparent 60%), linear-gradient(to right, rgba(0,0,0,0.85) 20%, transparent 70%), url('fotos/foto1.jpg');">
+      <div class="hero-content">
+        <div class="badge"><span>N</span> SERIE ORIGINAL</div>
+        <h1 class="hero-title">Nuestra Historia de Amor</h1>
+        <div class="meta">
+          <span class="match">100% de compatibilidad</span>
+          <span>2026</span>
+          <span class="hd">4K HDR</span>
+          <span>10 Episodios Inolvidables</span>
+        </div>
+        <p class="hero-desc">
+          Cada fotografía guarda un instante en el que supe que eras el amor de mi vida. Gracias por ser mi compañera, mi hogar y mi mejor aventura.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-play" onclick="startSlideshow()">▶ Reproducir Historia</button>
+          <button class="btn-info" onclick="openLetter()">✉ Leer Carta</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Top 10 Fotografías -->
+    <section class="row">
+      <h2>Top 10: Nuestros Mejores Momentos</h2>
+      <div class="carousel" id="photo-carousel">
+        <!-- Las 10 tarjetas se generan automáticamente desde script.js -->
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. MODAL PARA VER FOTO AMPLIADA -->
+  <div id="photo-modal" class="modal hidden" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="close-btn" onclick="forceCloseModal()">✕</button>
+      <img id="modal-img" src="" alt="Recuerdo">
+      <div class="modal-info">
+        <span id="modal-episode" class="episode-tag">EPISODIO 1</span>
+        <h3 id="modal-title">Título del recuerdo</h3>
+        <p id="modal-date" class="modal-date">Fecha</p>
+        <p id="modal-desc">Descripción romántica del momento.</p>
+        <div class="modal-controls">
+          <button onclick="prevPhoto()">◀ Anterior</button>
+          <button onclick="nextPhoto()">Siguiente ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAL PARA CARTA DE AMOR -->
+  <div id="letter-modal" class="modal hidden" onclick="closeLetter(event)">
+    <div class="modal-card letter-card">
+      <button class="close-btn" onclick="forceCloseLetter()">✕</button>
+      <h2>Para el amor de mi vida ❤️</h2>
+      <p class="letter-text">
+        Mi amor,<br><br>
+        Quise hacer este pequeño rincón para recordarte cuánto te amo y lo feliz que me haces cada día. Cada una de estas 10 fotografías representa una parte de todo lo que hemos construido juntos.<br><br>
+        Gracias por tu sonrisa, tu paciencia y por caminar siempre a mi lado. ¡Te amo infinitamente!
+      </p>
+    </div>
+  </div>
+
+  <!-- REPRODUCTOR DE AUDIO OCULTO -->
+  <audio id="bg-music" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
